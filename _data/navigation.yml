@@ -1,9 +1,11 @@
 main:
-  - title: "Posts"
-    url: /posts/
-  - title: "Categories"
-    url: /categories/
-  - title: "Tags"
-    url: /tags/
+  - title: "Books"
+    url: /books/
+  - title: "Research"
+    url: /research/
+  - title: "Media"
+    url: /media/
+  - title: "CV"
+    url: /assets/cv_vollrath.pdf
   - title: "About"
     url: /about/

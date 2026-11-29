@@ -1,0 +1,39 @@
+{% assign locale = include.locale | default: site.locale %}
+{% assign author = page.author | default: page.authors[0] | default: site.author %}
+{% assign author = site.data.authors[author] | default: author %}
+
+<div itemscope itemtype="https://schema.org/Person" class="h-card">
+
+  {% if author.avatar %}
+    <div class="author__avatar">
+      <img src="{{ author.avatar | relative_url }}" alt="{{ author.name }}" itemprop="image" class="u-photo">
+    </div>
+  {% endif %}
+
+  <div class="author__content">
+    <h3 class="author__name p-name" itemprop="name">
+      <a class="u-url" rel="me" href="{{ author.home | default: '/' | absolute_url }}" itemprop="url">{{ author.name }}</a>
+    </h3>
+    <div class="author__contact">
+      <p class="author__role">
+        Professor<br>
+        University of Houston
+      </p>
+      <hr>
+      <p class="author__address">
+        Department of Economics<br>
+        University of Houston<br>
+        230 Martin Luther King Blvd.<br>
+        Suite 303<br>
+        Houston, TX 77204-5019
+      </p>
+      <hr>
+      <p class="author__email">
+        <a href="mailto:devollra@central.uh.edu" class="u-email" itemprop="email">devollra@central.uh.edu</a>
+      </p>
+      <p class="author__cv">
+        <a href="{{ '/assets/cv_vollrath.pdf' | relative_url }}">CV</a>
+      </p>
+    </div>
+  </div>
+</div>

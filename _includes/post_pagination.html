@@ -1,0 +1,38 @@
+{% assign locale = include.locale | default: site.locale %}
+{% if page.pagination and page.collection == "prosperity" %}
+  {% assign entries = site.prosperity | sort: "chapter" %}
+  {% assign prev_item = nil %}
+  {% assign next_item = nil %}
+  {% for item in entries %}
+    {% if item.url == page.url %}
+      {% unless forloop.first %}
+        {% assign prev_index = forloop.index0 | minus: 1 %}
+        {% assign prev_item = entries[prev_index] %}
+      {% endunless %}
+      {% unless forloop.last %}
+        {% assign next_index = forloop.index0 | plus: 1 %}
+        {% assign next_item = entries[next_index] %}
+      {% endunless %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+
+  <p class="prosperity-back">
+    <a href="{{ '/books/prosperity-problem/' | relative_url }}">&larr; Back to <em>The Prosperity Problem</em></a>
+  </p>
+
+  {% if prev_item or next_item %}
+    <nav class="pagination" aria-label="Appendix pagination">
+      {% if prev_item %}
+        <a href="{{ prev_item.url | relative_url }}" class="pagination--pager" title="{{ prev_item.title | strip_html | escape }}">{{ site.data.ui-text[locale].pagination_previous | default: "Previous" }}</a>
+      {% else %}
+        <a href="#" class="pagination--pager disabled">{{ site.data.ui-text[locale].pagination_previous | default: "Previous" }}</a>
+      {% endif %}
+      {% if next_item %}
+        <a href="{{ next_item.url | relative_url }}" class="pagination--pager" title="{{ next_item.title | strip_html | escape }}">{{ site.data.ui-text[locale].pagination_next | default: "Next" }}</a>
+      {% else %}
+        <a href="#" class="pagination--pager disabled">{{ site.data.ui-text[locale].pagination_next | default: "Next" }}</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% endif %}

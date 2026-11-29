@@ -1,0 +1,8 @@
+{% assign appendices = site.prosperity | sort: "chapter" %}
+{% if appendices.size > 0 %}
+<ul class="prosperity-appendices">
+{% for item in appendices %}
+  <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+{% endfor %}
+</ul>
+{% endif %}

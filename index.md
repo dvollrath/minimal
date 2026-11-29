@@ -7,7 +7,15 @@ author_profile: true
 ---
 
 ## Welcome
+I am an economist, author, and professor at the University of Houston studying economic growth and development. 
 
-I am an economist and educator based in Texas. My research and teaching focus on macroeconomic growth, productivity, and empirical methods.
+**Students**, you can find all course materials and class communications on Canvas. 
 
-### Current Work & Navigation
+If you are interested in a speaking or consulting engagement, please contact me via the e-mail address in the sidebar. 
+
+
+### Featured
+
+<div class="recent-work">
+{% include book-list.html collection='books' sort_by='date' sort_order='reverse' limit=1 %}
+</div>

@@ -3,19 +3,28 @@
 ---
 
 /* 1. Typography & Colors */
-$background-color: #f2f5f3;
-$text-color:       #1f2923;
-$muted-text-color: #5e6d63;
-$link-color:       #1b5e45;
-$link-color-hover: #009e73;
-$border-color:     #dce3de;
+$background-color:        #f5f4f0; // Crisp neutral off-white
+$text-color:              #181816; // Crisp near-black text
+$muted-text-color:        #3f4950; // Cool slate charcoal (high contrast on #b3c7d6)
+$border-color:            #dce3e6; // Soft cool neutral border
+$footer-background-color: #efe9d8; // Subtle cool tint for footer
+$form-background-color:   #ebf0f1;
+$code-background-color:   #eef2f3;
+$primary-color:           #3d4c56; // Muted slate charcoal for UI/masthead accents
+$link-color:              #1b4965; // Deep slate blue (readable on #b3c7d6)
+$link-color-hover:        #a64b22; // Muted rust hover
+$link-color-visited:      #1b4965;
+$card-background-color:   #eef2f3; // Powder slate blue for cards & review boxes
+$card-border-color:       #d3dce0;
+$card-border-hover-color: #9fb2bc;
 
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // Load base skin
 @import "minimal-mistakes"; // Load theme
 
-/* Custom color overrides */
-$link-color: #0072b2; // Custom link color (e.g., Okabe-Ito blue)
-$link-color-hover: #d55e00; // Hover color (e.g., Okabe-Ito vermillion)
+/* Match masthead site title to h2 (##) size */
+.masthead .site-title {
+  font-size: $h-size-2;
+}
 
 /* Force Larger Square Avatar */
 .author__avatar {
@@ -63,6 +72,8 @@ $link-color-hover: #d55e00; // Hover color (e.g., Okabe-Ito vermillion)
     min-width: 260px !important;
     margin: 0 !important;
     padding: 0 !important;
+    opacity: 1 !important;
+    transition: none !important;
   }
 
   /* 3. Avatar sizing */
@@ -88,5 +99,353 @@ $link-color-hover: #d55e00; // Hover color (e.g., Okabe-Ito vermillion)
     max-width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
+  }
+}
+/* ==========================================================================
+   Format the books page
+   ========================================================================== */
+
+/* Allow full book cover height inside grid cards */
+.grid__item .archive__item-teaser {
+  max-height: none !important; /* Removes the 200px default crop */
+  overflow: visible !important;
+  text-align: center;          /* Centers the cover if narrower than the card */
+  background: transparent;
+
+  img {
+    width: auto !important;
+    max-width: 100% !important;
+    max-height: 360px !important; /* Caps maximum vertical height so cards stay uniform */
+    height: auto !important;
+    object-fit: contain !important; /* Ensures zero cropping */
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  }
+}
+
+/* Add top spacing specifically to archive layouts (Books, Research) */
+.archive .page__title {
+  margin-top: 1.5rem !important;
+}
+
+/* ==========================================================================
+   Format the research page & recent work cards
+   ========================================================================== */
+
+.research-page .list__item,
+.recent-work .list__item {
+  margin-bottom: 1.25rem;
+
+  .archive__item {
+    background-color: $card-background-color;
+    border: 1px solid $card-border-color;
+    border-radius: 4px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      border-color: $card-border-hover-color;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  .archive__item-title {
+    margin-top: 0;
+    margin-bottom: 0.3rem;
+    padding-bottom: 0;
+    font-size: 0.95em;
+    line-height: 1.3;
+  }
+
+  .research__author {
+    margin: 0 0 0.15rem 0;
+    font-size: 0.8em;
+    line-height: 1.4;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .research__venue {
+    margin: 0 0 0.45rem 0;
+    font-size: 0.8em;
+    font-style: italic;
+    line-height: 1.4;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .research__abstract {
+    margin-top: 0;
+    font-size: $type-size-6;
+    color: $muted-text-color;
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      user-select: none;
+
+      &:hover {
+        color: $link-color;
+      }
+    }
+
+    &[open] summary {
+      margin-bottom: 0.35rem;
+    }
+
+    .research__abstract-body p {
+      margin: 0 0 0.5rem 0;
+      line-height: 1.5;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .book__abstract {
+    margin-top: 0;
+    font-size: $type-size-6;
+    color: $muted-text-color;
+
+    p {
+      margin: 0 0 0.5rem 0;
+      font-size: inherit;
+      line-height: 1.5;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .research__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0.45rem 0 0 0;
+    font-size: $type-size-6;
+    line-height: 1.4;
+
+    a {
+      text-decoration: none;
+      font-weight: 600;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+/* Tighter typography & spacing for the research list */
+.research-page .list__item {
+  margin-bottom: 0.9rem;
+
+  .archive__item {
+    padding: 0.95rem 1.25rem;
+  }
+
+  .archive__item-title {
+    margin-bottom: 0.2rem;
+    font-size: 0.85em;
+  }
+
+  .research__author {
+    margin-bottom: 0.1rem;
+    font-size: $type-size-6;
+  }
+
+  .research__venue {
+    margin-bottom: 0.35rem;
+    font-size: $type-size-6;
+  }
+
+  .research__abstract {
+    font-size: $type-size-7;
+
+    &[open] summary {
+      margin-bottom: 0.25rem;
+    }
+
+    .research__abstract-body p {
+      margin-bottom: 0.4rem;
+    }
+  }
+
+  .research__links {
+    margin-top: 0.35rem;
+    font-size: $type-size-7;
+  }
+}
+
+/* ==========================================================================
+   Sidebar contact section
+   ========================================================================== */
+
+.author__contact {
+  margin: 0.5rem 0 0 0;
+  color: $text-color;
+
+  p {
+    margin: 0;
+    font-size: $type-size-6;
+    line-height: 1.5;
+  }
+
+  hr {
+    margin: 0.65rem 0;
+    border: 0;
+    border-top: 1px solid $border-color;
+  }
+
+  .author__email a,
+  .author__cv a {
+    color: $link-color;
+    text-decoration: none;
+
+    &:hover {
+      color: $link-color-hover;
+      text-decoration: underline;
+    }
+  }
+
+  .author__cv {
+    margin-top: 0.35rem;
+  }
+}
+
+/* ==========================================================================
+   Book detail pages & subtitle
+   ========================================================================== */
+
+.page__subtitle {
+  margin: -0.25rem 0 1rem 0;
+  font-size: $type-size-5;
+  font-style: italic;
+  color: $muted-text-color;
+}
+
+.book-cover {
+  width: 190px;
+  max-width: 100%;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+.book-award {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+
+.book-section {
+  clear: both;
+}
+
+.book-reviews {
+  list-style: none;
+  padding-left: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.5rem 0.75rem;
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    display: block;
+    padding: 0.45rem 0.75rem;
+    background-color: $card-background-color;
+    border: 1px solid $card-border-color;
+    border-radius: 4px;
+    font-size: $type-size-6;
+    text-decoration: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      border-color: $card-border-hover-color;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      text-decoration: underline;
+    }
+  }
+}
+
+/* ==========================================================================
+   Prosperity Problem Appendices
+   ========================================================================== */
+
+.prosperity-figure,
+.prosperity-table {
+  margin: 1.5rem 0;
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 0.5rem auto;
+  }
+
+  figcaption {
+    margin-bottom: 0.4rem;
+    font-size: $type-size-6;
+    color: $text-color;
+  }
+
+  .figure-notes,
+  .table-notes {
+    margin-top: 0.4rem;
+    font-size: $type-size-7;
+    color: $muted-text-color;
+    line-height: 1.45;
+  }
+}
+
+.prosperity-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $type-size-6;
+  margin-bottom: 0.5rem;
+
+  th,
+  td {
+    padding: 0.35rem 0.6rem;
+    border-bottom: 1px solid $border-color;
+  }
+
+  thead th {
+    border-bottom: 2px solid $text-color;
+  }
+}
+
+.prosperity-references {
+  list-style: none;
+  padding-left: 0;
+  font-size: $type-size-6;
+
+  li {
+    margin-bottom: 0.65rem;
+    padding-left: 1.5rem;
+    text-indent: -1.5rem;
+    line-height: 1.5;
+  }
+}
+
+.prosperity-back {
+  margin: 2rem 0 0.75rem 0;
+  font-size: $type-size-6;
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 }

@@ -1,0 +1,38 @@
+{% assign entries = include.entries | default: site[include.collection] | where_exp: "post", "post.hidden != true" %}
+
+{% if include.sort_by %}
+  {% assign entries = entries | sort: include.sort_by %}
+{% endif %}
+
+{% if include.sort_order == 'reverse' %}
+  {% assign entries = entries | reverse %}
+{% endif %}
+
+{% if include.limit %}
+  {% assign entries = entries | slice: 0, include.limit %}
+{% endif %}
+
+{%- for post in entries -%}
+  {% if post.id %}
+    {% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" %}
+  {% else %}
+    {% assign title = post.title %}
+  {% endif %}
+
+  {% assign subtitle = post.subtitle | default: post.excerpt %}
+
+  <div class="list__item">
+    <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork"{% if post.locale %} lang="{{ post.locale }}"{% endif %}>
+      <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+        <a class="u-url" href="{{ post.url | relative_url }}">{{ title }}</a>
+      </h2>
+      <p class="research__author">Book{% if post.author %} &middot; {{ post.author }}{% endif %}</p>
+      {% if subtitle %}
+        <p class="research__venue">{{ subtitle }}</p>
+      {% endif %}
+      {% if post.abstract %}
+        <div class="book__abstract">{{ post.abstract | markdownify }}</div>
+      {% endif %}
+    </article>
+  </div>
+{%- endfor -%}
